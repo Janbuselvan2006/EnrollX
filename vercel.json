@@ -1,5 +1,4 @@
 {
-  "buildCommand": "cd enrollx/frontend && npm install --include=dev && npm run build",
   "outputDirectory": "enrollx/frontend/dist",
   "rewrites": [
     {
