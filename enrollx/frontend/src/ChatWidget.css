@@ -1,0 +1,231 @@
+/* WhatsApp Floating Widget Styles */
+.whatsapp-widget-wrapper {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Floating WhatsApp Button */
+.whatsapp-float-btn {
+    width: 60px;
+    height: 60px;
+    background-color: #25d366;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: none;
+    outline: none;
+}
+
+.whatsapp-float-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+}
+
+/* Chat Box Window */
+.whatsapp-chat-window {
+    position: fixed;
+    bottom: 95px;
+    right: 24px;
+    width: 360px;
+    max-width: 90vw;
+    height: 500px;
+    max-height: 80vh;
+    background-color: #efeae2;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9999;
+    animation: popupSlide 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popupSlide {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Header */
+.chat-header {
+    background-color: #075e54;
+    color: #ffffff;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chat-header-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chat-header-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 2px solid #25d366;
+}
+
+.chat-header-info h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.chat-header-info span {
+    font-size: 12px;
+    color: #8696a0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.chat-header-info span::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background-color: #25d366;
+    border-radius: 50%;
+}
+
+.chat-close-btn {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 18px;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.chat-close-btn:hover {
+    opacity: 1;
+}
+
+/* Body / Messages List */
+.chat-body {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-image: radial-gradient(#d1d7db 1px, transparent 1px);
+    background-size: 12px 12px;
+}
+
+.chat-date-badge {
+    align-self: center;
+    background-color: #ffffff;
+    color: #54656f;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    margin-bottom: 6px;
+}
+
+/* Message Bubbles */
+.chat-bubble {
+    max-width: 80%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.chat-bubble.outgoing {
+    align-self: flex-end;
+    background-color: #dcf8c6;
+    color: #111b21;
+    border-top-right-radius: 0;
+}
+
+.chat-bubble.incoming {
+    align-self: flex-start;
+    background-color: #ffffff;
+    color: #111b21;
+    border-top-left-radius: 0;
+}
+
+.chat-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    font-size: 10px;
+    color: #667781;
+    margin-top: 4px;
+}
+
+.chat-meta .checkmarks {
+    color: #53bdeb;
+    font-size: 11px;
+}
+
+/* Input Bar */
+.chat-footer {
+    background-color: #f0f2f5;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chat-input-form {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+}
+
+.chat-input {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background-color: #ffffff;
+    font-family: inherit;
+}
+
+.chat-send-btn {
+    width: 40px;
+    height: 40px;
+    background-color: #00a884;
+    color: #ffffff;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.chat-send-btn:hover {
+    background-color: #008f6f;
+}
