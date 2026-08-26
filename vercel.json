@@ -1,9 +1,10 @@
 {
-  "buildCommand": "npm run build --prefix enrollx/frontend",
+  "installCommand": "cd enrollx/frontend && npm install",
+  "buildCommand": "cd enrollx/frontend && npm run build",
   "outputDirectory": "enrollx/frontend/dist",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!.*\\..*).*)",
       "destination": "/index.html"
     }
   ]

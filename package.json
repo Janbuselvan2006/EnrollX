@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "npm run build --prefix enrollx/frontend"
+    "build": "cd enrollx/frontend && npm install && npm run build"
   }
 }
