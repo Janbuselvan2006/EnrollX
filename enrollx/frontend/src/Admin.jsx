@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './Admin.css';
+import API_BASE from './config';
 
 export default function Admin() {
     const [stats, setStats] = useState({ totalCourses: 0, totalUsers: 0, totalRegistrations: 0 });
@@ -33,7 +34,7 @@ export default function Admin() {
     const handleEditCourse = async (e) => {
         e.preventDefault();
         try {
-            const res = await fetch(`http://localhost:5000/api/courses/${editingCourse._id}`, {
+            const res = await fetch(`${API_BASE}/api/courses/${editingCourse._id}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(editingCourse)
@@ -53,7 +54,7 @@ export default function Admin() {
 
     const handleDismissMessage = async (id) => {
         try {
-            const res = await fetch(`http://localhost:5000/api/messages/${id}`, {
+            const res = await fetch(`${API_BASE}/api/messages/${id}`, {
                 method: 'DELETE'
             });
             if (res.ok) {
@@ -72,7 +73,7 @@ export default function Admin() {
         if (!adminReplyText.trim() || !selectedStudentId) return;
 
         try {
-            const res = await fetch('http://localhost:5000/api/messages', {
+            const res = await fetch(`${API_BASE}/api/messages`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -97,19 +98,19 @@ export default function Admin() {
 
     const fetchData = async () => {
         try {
-            const statsRes = await fetch('http://localhost:5000/api/admin/stats');
+            const statsRes = await fetch(`${API_BASE}/api/admin/stats`);
             const statsData = await statsRes.json();
             setStats(statsData);
 
-            const coursesRes = await fetch('http://localhost:5000/api/courses');
+            const coursesRes = await fetch(`${API_BASE}/api/courses`);
             const coursesData = await coursesRes.json();
             setCourses(coursesData);
 
-            const usersRes = await fetch('http://localhost:5000/api/users');
+            const usersRes = await fetch(`${API_BASE}/api/users`);
             const usersData = await usersRes.json();
             setUsers(usersData);
 
-            const messagesRes = await fetch('http://localhost:5000/api/messages');
+            const messagesRes = await fetch(`${API_BASE}/api/messages`);
             const messagesData = await messagesRes.json();
             setMessages(messagesData);
         } catch (error) {
@@ -121,7 +122,7 @@ export default function Admin() {
         if (!window.confirm("Are you sure you want to delete this course?")) return;
         
         try {
-            const res = await fetch(`http://localhost:5000/api/courses/${id}`, {
+            const res = await fetch(`${API_BASE}/api/courses/${id}`, {
                 method: 'DELETE'
             });
             if (res.ok) {
@@ -138,7 +139,7 @@ export default function Admin() {
     const handleAddCourse = async (e) => {
         e.preventDefault();
         try {
-            const res = await fetch('http://localhost:5000/api/courses', {
+            const res = await fetch(`${API_BASE}/api/courses`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({...newCourse, seatsAvailable: newCourse.seatsTotal})

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './Dashboard.css';
+import API_BASE from './config';
 
 export default function Dashboard() {
     const [stats, setStats] = useState({ totalCourses: 0, totalUsers: 0, totalRegistrations: 0 });
@@ -23,7 +24,7 @@ export default function Dashboard() {
         if (!messageText.trim()) return;
 
         try {
-            const res = await fetch('http://localhost:5000/api/messages', {
+            const res = await fetch(`${API_BASE}/api/messages`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ userId: user._id, messageText })
@@ -46,7 +47,7 @@ export default function Dashboard() {
         if (!user.rollNumber) return;
 
         // Fetch student's registered courses
-        fetch(`http://localhost:5000/api/my-courses/${user.rollNumber}`)
+        fetch(`${API_BASE}/api/my-courses/${user.rollNumber}`)
             .then(res => res.json())
             .then(data => {
                 setRegisteredCourses(data);

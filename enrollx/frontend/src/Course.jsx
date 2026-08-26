@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './Course.css';
+import API_BASE from './config';
 
 export default function Course() {
     const [courses, setCourses] = useState([]);
@@ -29,7 +30,7 @@ export default function Course() {
         if (!messageText.trim()) return;
 
         try {
-            const res = await fetch('http://localhost:5000/api/messages', {
+            const res = await fetch(`${API_BASE}/api/messages`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ userId: user._id, messageText })
@@ -59,13 +60,13 @@ export default function Course() {
 
     // Fetch courses from backend
     useEffect(() => {
-        fetch('http://localhost:5000/api/courses')
+        fetch(`${API_BASE}/api/courses`)
             .then(res => res.json())
             .then(data => setCourses(data))
             .catch(err => console.error("Error fetching courses:", err));
             
         if (user.rollNumber) {
-            fetch(`http://localhost:5000/api/my-courses/${user.rollNumber}`)
+            fetch(`${API_BASE}/api/my-courses/${user.rollNumber}`)
                 .then(res => res.json())
                 .then(data => setMyRegisteredCourses(data))
                 .catch(err => console.error("Error fetching my registered courses:", err));
@@ -77,7 +78,7 @@ export default function Course() {
         if (!user._id) { setToastMessage("Please login to register"); return; }
 
         try {
-            const res = await fetch('http://localhost:5000/api/register', {
+            const res = await fetch(`${API_BASE}/api/register`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -90,14 +91,14 @@ export default function Course() {
             if (res.ok) {
                 setToastMessage(`Success: ${data.message}`);
                 // Refresh courses to update seats
-                const coursesRes = await fetch('http://localhost:5000/api/courses');
+                const coursesRes = await fetch(`${API_BASE}/api/courses`);
                 const coursesData = await coursesRes.json();
                 setCourses(coursesData);
                 setSelectedCourse(coursesData.find(c => c._id === selectedCourse._id));
                 
                 // Refresh student's enrolled courses
                 if (user.rollNumber) {
-                    const myRes = await fetch(`http://localhost:5000/api/my-courses/${user.rollNumber}`);
+                    const myRes = await fetch(`${API_BASE}/api/my-courses/${user.rollNumber}`);
                     const myData = await myRes.json();
                     setMyRegisteredCourses(myData);
                 }

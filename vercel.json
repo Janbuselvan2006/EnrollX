@@ -1,0 +1,10 @@
+{
+  "buildCommand": "npm run build --prefix enrollx/frontend",
+  "outputDirectory": "enrollx/frontend/dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

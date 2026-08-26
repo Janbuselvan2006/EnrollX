@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './My-course.css';
+import API_BASE from './config';
 
 export default function MyCourse() {
     const [myCourses, setMyCourses] = useState([]);
@@ -20,7 +21,7 @@ export default function MyCourse() {
         if (!messageText.trim()) return;
 
         try {
-            const res = await fetch('http://localhost:5000/api/messages', {
+            const res = await fetch(`${API_BASE}/api/messages`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ userId: user._id, messageText })
@@ -49,7 +50,7 @@ export default function MyCourse() {
         if (!window.confirm("Are you sure you want to withdraw from this course?")) return;
         
         try {
-            const res = await fetch('http://localhost:5000/api/drop', {
+            const res = await fetch(`${API_BASE}/api/drop`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ userId: user._id, courseId })
@@ -72,7 +73,7 @@ export default function MyCourse() {
         if (!user.rollNumber) return;
         
         // Fetch student's registered courses
-        fetch(`http://localhost:5000/api/my-courses/${user.rollNumber}`)
+        fetch(`${API_BASE}/api/my-courses/${user.rollNumber}`)
             .then(res => res.json())
             .then(data => {
                 // Filter out rejected courses completely from UI

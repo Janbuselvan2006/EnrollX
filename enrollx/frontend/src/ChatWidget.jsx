@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './ChatWidget.css';
+import API_BASE from './config';
 
 export default function ChatWidget() {
     const [isOpen, setIsOpen] = useState(false);
@@ -23,7 +24,7 @@ export default function ChatWidget() {
 
         const fetchThread = async () => {
             try {
-                const res = await fetch(`http://localhost:5000/api/messages/student/${user._id}`);
+                const res = await fetch(`${API_BASE}/api/messages/student/${user._id}`);
                 if (res.ok) {
                     const data = await res.json();
                     setMessages(data);
@@ -60,7 +61,7 @@ export default function ChatWidget() {
         setInputText('');
 
         try {
-            const res = await fetch('http://localhost:5000/api/messages', {
+            const res = await fetch(`${API_BASE}/api/messages`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
