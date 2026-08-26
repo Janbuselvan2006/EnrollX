@@ -22,15 +22,18 @@ const connectDB = async () => {
         console.log(`MongoDB Connected: ${conn.connection.host}`);
         
         // Seed users if missing
-        let student = await User.findOne({ rollNumber: '2023CSB101' });
-        if (!student) {
-            await User.create({
-                name: "John Doe",
-                rollNumber: "2023CSB101",
-                password: "password123",
-                role: "student"
-            });
-            console.log("Seeded test student.");
+        const seedStudents = [
+            { name: "John Doe", rollNumber: "2023CSB101", password: "password123" },
+            { name: "Sarah Jenkins", rollNumber: "2023CSB102", password: "password123" },
+            { name: "Michael Chang", rollNumber: "2023CSB103", password: "password123" }
+        ];
+
+        for (const s of seedStudents) {
+            const exists = await User.findOne({ rollNumber: s.rollNumber });
+            if (!exists) {
+                await User.create({ ...s, role: "student" });
+                console.log(`Seeded student: ${s.rollNumber}`);
+            }
         }
         
         let admin = await User.findOne({ rollNumber: 'admin' });
@@ -53,6 +56,35 @@ const connectDB = async () => {
 connectDB();
 
 // ================= API ROUTES =================
+
+// Auth: Register New Student / User
+app.post('/api/auth/register', async (req, res) => {
+    try {
+        const { name, rollNumber, password, role } = req.body;
+        if (!rollNumber || !password) {
+            return res.status(400).json({ message: 'Roll number and password are required' });
+        }
+        let existing = await User.findOne({ rollNumber });
+        if (existing) {
+            return res.status(400).json({ message: 'Roll number already exists' });
+        }
+        const user = await User.create({
+            name: name || rollNumber,
+            rollNumber,
+            password,
+            role: role || 'student',
+            registeredCourses: []
+        });
+        res.status(201).json({
+            _id: user._id,
+            name: user.name,
+            rollNumber: user.rollNumber,
+            role: user.role
+        });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+});
 
 // Auth: Login
 app.post('/api/auth/login', async (req, res) => {
