@@ -157,6 +157,18 @@ app.post('/api/register', async (req, res) => {
             return res.status(400).json({ message: 'Already registered for this course' });
         }
         
+        // Elective limit check
+        const courseToRegister = await Course.findById(courseId);
+        if (!courseToRegister) return res.status(404).json({ message: 'Course not found' });
+
+        if (courseToRegister.type === 'Elective') {
+            const userCourseIds = user.registeredCourses.map(rc => rc.courseId);
+            const currentElectivesCount = await Course.countDocuments({ _id: { $in: userCourseIds }, type: 'Elective' });
+            if (currentElectivesCount >= 2) {
+                return res.status(400).json({ message: 'Maximum elective limit (2) reached' });
+            }
+        }
+        
         // Atomically claim a seat if seatsAvailable > 0
         const updatedCourse = await Course.findOneAndUpdate(
             { _id: courseId, seatsAvailable: { $gt: 0 } },

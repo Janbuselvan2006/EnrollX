@@ -460,24 +460,42 @@ export default function Course() {
                                 <div style={{ padding: '20px', borderTop: '1px solid #e2e8f0' }}>
                                     {(() => {
                                         const isEnrolled = myRegisteredCourses.some(rc => rc.courseId && rc.courseId._id === selectedCourse._id);
+                                        const currentElectivesCount = myRegisteredCourses.filter(rc => rc.courseId && rc.courseId.type === 'Elective').length;
+                                        const isElective = selectedCourse.type === 'Elective';
+                                        const electiveLimitReached = isElective && currentElectivesCount >= 2;
+                                        
+                                        let btnText = "Register for Course";
+                                        let disabled = false;
+                                        
+                                        if (isEnrolled) {
+                                            btnText = "✓ Already Registered";
+                                            disabled = true;
+                                        } else if (selectedCourse.seatsAvailable === 0) {
+                                            btnText = "Course Full";
+                                            disabled = true;
+                                        } else if (electiveLimitReached) {
+                                            btnText = "Elective Limit Reached (2/2)";
+                                            disabled = true;
+                                        }
+
                                         return (
                                             <button 
                                                 style={{
                                                     width: '100%', 
                                                     padding: '14px', 
-                                                    backgroundColor: isEnrolled ? '#10b981' : '#2563eb', 
+                                                    backgroundColor: isEnrolled ? '#10b981' : (disabled ? '#94a3b8' : '#2563eb'), 
                                                     color: 'white', 
                                                     border: 'none', 
                                                     borderRadius: '8px',
                                                     fontWeight: 'bold',
                                                     fontSize: '15px',
-                                                    cursor: isEnrolled ? 'default' : 'pointer',
+                                                    cursor: disabled ? 'not-allowed' : 'pointer',
                                                     transition: 'background 0.2s'
                                                 }}
-                                                onClick={isEnrolled ? null : handleRegister}
-                                                disabled={isEnrolled || selectedCourse.seatsAvailable === 0}
+                                                onClick={disabled ? null : handleRegister}
+                                                disabled={disabled}
                                             >
-                                                {isEnrolled ? "✓ Already Registered" : selectedCourse.seatsAvailable === 0 ? "Course Full" : "Register for Course"}
+                                                {btnText}
                                             </button>
                                         );
                                     })()}

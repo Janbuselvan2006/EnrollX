@@ -60,6 +60,11 @@ export default function Dashboard() {
     const maxCredits = 24;
     const creditPercent = Math.min(Math.round((totalCredits / maxCredits) * 100), 100);
 
+    // Calculate electives
+    const electivesCount = registeredCourses.filter(rc => rc.courseId && rc.courseId.type === 'Elective').length;
+    const maxElectives = 2;
+    const electivePercent = Math.min(Math.round((electivesCount / maxElectives) * 100), 100);
+
     return (
         <>
             {/* Mobile Drawer Mask */}
@@ -218,7 +223,25 @@ export default function Dashboard() {
                             </div>
                         </div>
 
-                        {/* Card 3 Removed */}
+                        {/* Card 3: Electives Enrolled */}
+                        <div className="kpi-card">
+                            <div className="kpi-header">
+                                <span className="kpi-label">Electives Enrolled</span>
+                                <div className="kpi-icon-box" style={{backgroundColor: '#fef08a', color: '#eab308'}}>
+                                    <i className="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div className="kpi-value-row">
+                                <span className="kpi-main-val">{electivesCount}</span>
+                                <span className="kpi-sub-val">/ {maxElectives}</span>
+                            </div>
+                            <div className="kpi-footer-wrap">
+                                <span className="kpi-footer-text">Maximum 2 Allowed</span>
+                                <div className="credit-progress-track">
+                                    <div className="credit-progress-bar" style={{width: `${electivePercent}%`, backgroundColor: '#eab308'}}></div>
+                                </div>
+                            </div>
+                        </div>
 
                         {/* Card 4: Registration Ends */}
                         <div className="kpi-card">
