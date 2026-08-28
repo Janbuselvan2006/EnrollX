@@ -4,6 +4,8 @@ import API_BASE from './config';
 
 export default function Login() {
     const [loginType, setLoginType] = useState('student'); // 'student' or 'admin'
+    const [isLogin, setIsLogin] = useState(true);
+    const [name, setName] = useState('');
     const [identifier, setIdentifier] = useState('');
     const [password, setPassword] = useState('');
 
@@ -18,10 +20,18 @@ export default function Login() {
         }
 
         try {
-            const res = await fetch(`${API_BASE}/api/auth/login`, {
+            let endpoint = '/api/auth/login';
+            let bodyData = { rollNumber, password: pass };
+            
+            if (loginType === 'student' && !isLogin) {
+                endpoint = '/api/auth/register';
+                bodyData = { name, rollNumber, password: pass, role: 'student' };
+            }
+
+            const res = await fetch(`${API_BASE}${endpoint}`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ rollNumber, password: pass })
+                body: JSON.stringify(bodyData)
             });
 
             if (res.ok) {
@@ -66,13 +76,13 @@ export default function Login() {
                 <div className="login-toggle">
                     <button 
                         className={loginType === 'student' ? 'active' : ''} 
-                        onClick={() => { setLoginType('student'); setIdentifier(''); setPassword(''); }}
+                        onClick={() => { setLoginType('student'); setIdentifier(''); setPassword(''); setIsLogin(true); setName(''); }}
                     >
                         Student
                     </button>
                     <button 
                         className={loginType === 'admin' ? 'active' : ''} 
-                        onClick={() => { setLoginType('admin'); setIdentifier(''); setPassword(''); }}
+                        onClick={() => { setLoginType('admin'); setIdentifier(''); setPassword(''); setIsLogin(true); setName(''); }}
                     >
                         Administrator
                     </button>
@@ -81,6 +91,21 @@ export default function Login() {
                 <form className="login-form" onSubmit={handleLogin}>
                     {loginType === 'student' ? (
                         <>
+                            {!isLogin && (
+                                <div className="login-form-group">
+                                    <label>Name</label>
+                                    <div className="input-with-icon">
+                                        <i className="fa-regular fa-user"></i>
+                                        <input 
+                                            type="text" 
+                                            placeholder="e.g. John Doe" 
+                                            value={name}
+                                            onChange={(e) => setName(e.target.value)}
+                                            required={!isLogin}
+                                        />
+                                    </div>
+                                </div>
+                            )}
                             <div className="login-form-group">
                                 <label>Roll Number</label>
                                 <div className="input-with-icon">
@@ -125,9 +150,24 @@ export default function Login() {
                     )}
                     
                     <button type="submit" className="login-submit-btn">
-                        Sign In <i className="fa-solid fa-arrow-right"></i>
+                        {loginType === 'student' && !isLogin ? (
+                            <>Sign Up <i className="fa-solid fa-user-plus"></i></>
+                        ) : (
+                            <>Sign In <i className="fa-solid fa-arrow-right"></i></>
+                        )}
                     </button>
                 </form>
+                
+                {loginType === 'student' && (
+                    <div className="login-toggle-mode">
+                        <p>
+                            {isLogin ? "Don't have an account? " : "Already have an account? "}
+                            <span className="toggle-mode-link" onClick={() => setIsLogin(!isLogin)}>
+                                {isLogin ? "Sign up" : "Sign in"}
+                            </span>
+                        </p>
+                    </div>
+                )}
                 
                 <div className="login-footer">
                     {loginType === 'student' ? (

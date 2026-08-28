@@ -202,3 +202,22 @@
 .login-footer b {
     color: #0f172a;
 }
+
+.login-toggle-mode {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.toggle-mode-link {
+    color: #2563eb;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+.toggle-mode-link:hover {
+    color: #1d4ed8;
+}
